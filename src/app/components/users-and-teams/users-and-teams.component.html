@@ -1,0 +1,68 @@
+<div class="app-layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="content-area">
+
+        <div class="header-banner">
+            <div class="header-banner-content">
+                <div>
+                    <h1 class="header-title">Usuarios y Equipos</h1>
+                    <p class="header-subtitle">Gestión de usuarios y equipos de trabajo</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-wrapper-uye">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title-uye" style="text-align: left; justify-content: flex-start;">Opciones para
+                        usuarios y equipos</h2>
+                </div>
+
+                <div class="card-content-uye">
+
+                    <div class="grid-3-cols">
+
+                        <a routerLink="/add-user"
+                            class="h-40 flex flex-col gap-3 items-center justify-center rounded-lg border border-gray-300 text-gray-700 hover:bg-[#1E3A8A] hover:text-white hover:border-[#1E3A8A] transition-colors cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="h-10 w-10">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <line x1="19" x2="19" y1="8" y2="14"></line>
+                                <line x1="22" x2="16" y1="11" y2="11"></line>
+                            </svg>
+                            <span class="text-base font-medium">Registrar Usuarios</span>
+                        </a>
+
+                        <a routerLink="/admin-users"
+                            class="h-40 flex flex-col gap-3 items-center justify-center rounded-lg border border-gray-300 text-gray-700 hover:bg-[#1E3A8A] hover:text-white hover:border-[#1E3A8A] transition-colors cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="h-10 w-10">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span class="text-base font-medium">Administrar Usuarios</span>
+                        </a>
+
+                        <a href="#"
+                            class="h-40 flex flex-col gap-3 items-center justify-center rounded-lg border border-gray-300 text-gray-700 hover:bg-[#1E3A8A] hover:text-white hover:border-[#1E3A8A] transition-colors cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="h-10 w-10">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            <span class="text-base font-medium">Equipos de Trabajo</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

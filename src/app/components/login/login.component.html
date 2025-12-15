@@ -1,0 +1,54 @@
+<div class="login-container">
+    <h1 class="main-title">
+        Bienvenido a PROyets
+    </h1>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title-inicio">
+                Inicio de Sesión
+            </h2>
+            <p class="card-description">
+                Ingresa tus credenciales para acceder al sistema
+            </p>
+        </div>
+
+        <div class="card-content">
+            <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+                <div class="form-group">
+                    <label for="codigoEmpresa" class="label">Código de Empresa</label>
+                    <input id="codigoEmpresa" type="text" placeholder="Ingrese código" class="input"
+                        formControlName="codigoEmpresa" />
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="label">Correo</label>
+                    <input id="email" type="email" placeholder="Ingrese usuario" class="input" formControlName="email"
+                        autocomplete="email" />
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="label">Contraseña</label>
+                    <input id="password" type="password" placeholder="Ingrese contraseña" class="input"
+                        formControlName="password" autocomplete="current-password" />
+                </div>
+
+                <p id="error-message" class="error-text" [style.display]="showError ? 'block' : 'none'"
+                    style="color: red; margin-bottom: 15px;">
+                    Credenciales incorrectas. Intenta de nuevo.
+                </p>
+
+                <button type="submit" class="button primary-button">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div class="forgot-password-section">
+                <a href="#" class="forgot-password-link" (click)="$event.preventDefault()">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="app-layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="content-area">
+
+        <div class="header-banner">
+            <div class="header-banner-content">
+                <div>
+                    <h1 class="header-title">Registrar Nuevo Usuario</h1>
+                    <p class="header-subtitle">Completa el formulario para agregar un nuevo usuario</p>
+                </div>
+
+                <a routerLink="/users-teams" class="new-project-btn">
+                    Volver
+                </a>
+            </div>
+        </div>
+
+        <div class="form-card-wrapper">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title" style="text-align: left; justify-content: flex-start;">Datos del Usuario</h2>
+                </div>
+                <div class="card-content-au">
+
+                    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="login-form" style="gap: 1.25rem;">
+
+                        <div class="form-group">
+                            <label for="nombre" class="label">Nombre Completo</label>
+                            <input id="nombre" type="text" placeholder="Ingrese nombre completo"
+                                formControlName="nombreCompleto" class="input" maxlength="100"
+                                (input)="onNombreInput($event)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="correo" class="label">Correo Electrónico</label>
+                            <input id="correo" type="email" placeholder="usuario@empresa.com" formControlName="email"
+                                class="input" (input)="onEmailInput($event)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contraseña" class="label">Contraseña</label>
+                            <div class="relative">
+                                <input id="contraseña" [type]="showPassword ? 'text' : 'password'"
+                                    placeholder="Ingrese contraseña" formControlName="password" class="input pr-10" />
+                                <button type="button" (click)="togglePasswordVisibility()"
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
+                                    <svg *ngIf="!showPassword" class="icon h-5 w-5" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" viewBox="0 0 24 24">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <svg *ngIf="showPassword" class="icon h-5 w-5" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" viewBox="0 0 24 24">
+                                        <path
+                                            d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                        </path>
+                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono" class="label">Número de Teléfono</label>
+                            <input id="telefono" type="tel" placeholder="698 123 456" formControlName="telefono"
+                                class="input" maxlength="15" inputmode="numeric" (input)="onTelefonoInput($event)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="codigoEmpresa" class="label">Código de Empresa</label>
+                            <input id="codigoEmpresa" type="text" placeholder="Ingrese el código de la empresa"
+                                formControlName="codigoEmpresa" class="input" (input)="onCodigoEmpresaInput($event)" />
+                        </div>
+
+                        <p *ngIf="showError" class="error-text"
+                            style="color: red; margin-bottom: 15px; text-align: center;">
+                            {{ errorMessage }}
+                        </p>
+
+                        <div *ngIf="showSuccess" class="success-message"
+                            style="margin-top: -10px; margin-bottom: 10px; text-align: center;">
+                            ¡Usuario registrado con éxito!
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem; padding-top: 1rem;">
+                            <button type="submit" [disabled]="isSubmitting" class="button button-success">
+                                {{ isSubmitting ? 'Registrando...' : 'Registrar Usuario' }}
+                            </button>
+                            <button type="button" *ngIf="showCancelButton" (click)="onCancel()"
+                                class="button button-danger-outline">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>

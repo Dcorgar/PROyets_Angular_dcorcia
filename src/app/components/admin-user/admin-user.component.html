@@ -1,0 +1,137 @@
+<div class="app-layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="content-area" style="position: relative;">
+
+        <div class="header-banner">
+            <div class="header-banner-content">
+                <div>
+                    <h1 class="header-title">Administrar Usuarios</h1>
+                    <p class="header-subtitle">Edita o elimina usuarios existentes</p>
+                </div>
+                <a routerLink="/users-teams" class="new-project-btn">Volver</a>
+            </div>
+        </div>
+
+        <div class="form-card-wrapper-uye">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title" style="text-align: left; justify-content: flex-start;">Gestión de Usuarios
+                    </h2>
+                </div>
+
+                <div class="card-content" style="display: flex; flex-direction: column; gap: 1rem;">
+
+                    <div class="search-input-container" style="max-width: 400px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="search-icon icon icon-lg">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" placeholder="Buscar usuarios por nombre, correo o teléfono..."
+                            class="input-field" style="width: 100%; padding-left: 2.5rem;"
+                            (input)="onSearchInput($any($event.target).value)" />
+                    </div>
+
+                    <div class="table-container border rounded-lg overflow-hidden">
+                        <table class="data-table">
+                            <thead class="table-header">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Contraseña</th>
+                                    <th>Correo</th>
+                                    <th>Teléfono</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody class="table-body">
+                                <tr *ngIf="usuarios.length === 0">
+                                    <td colspan="6" class="table-cell text-center text-gray-500 py-4">
+                                        No se encontraron usuarios.
+                                    </td>
+                                </tr>
+                                <tr *ngFor="let usuario of usuarios"
+                                    [class.is-editing]="usuarioEnEdicion === usuario.id">
+                                    <td class="table-cell">{{ usuario.id }}</td>
+
+                                    <td class="table-cell cell-nombre">
+                                        <span class="cell-view">{{ usuario.nombreCompleto }}</span>
+                                        <input type="text" [id]="'nombre-' + usuario.id"
+                                            [value]="usuario.nombreCompleto"
+                                            class="cell-edit w-full h-9 px-2 py-1 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                                    </td>
+
+                                    <td class="table-cell">{{ usuario.password }}</td>
+
+                                    <td class="table-cell cell-correo">
+                                        <span class="cell-view">{{ usuario.email }}</span>
+                                        <input type="email" [id]="'email-' + usuario.id" [value]="usuario.email"
+                                            class="cell-edit w-full h-9 px-2 py-1 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                                    </td>
+
+                                    <td class="table-cell cell-tel">
+                                        <span class="cell-view">{{ usuario.telefono || '' }}</span>
+                                        <input type="tel" [id]="'tel-' + usuario.id" [value]="usuario.telefono || ''"
+                                            class="cell-edit w-full h-9 px-2 py-1 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                                    </td>
+
+                                    <td class="table-cell table-cell-right">
+                                        <div class="action-buttons action-buttons-view">
+                                            <button (click)="iniciarEdicion(usuario.id)"
+                                                class="px-3 py-1 text-sm border border-gray-300 rounded-md text-gray-700 bg-white cursor-pointer transition-colors duration-200 hover:bg-gray-100">Editar</button>
+                                            <button (click)="mostrarModalEliminar(usuario)"
+                                                class="px-3 py-1 text-sm border border-red-600 rounded-md text-red-600 bg-white cursor-pointer transition-colors duration-200 hover:bg-red-600 hover:text-white">Eliminar</button>
+                                        </div>
+                                        <div class="action-buttons action-buttons-edit">
+                                            <button (click)="guardarUsuario(usuario)"
+                                                class="px-3 py-1 text-sm border border-green-600 rounded-md text-green-600 bg-white cursor-pointer transition-colors duration-200 hover:bg-green-600 hover:text-white">Guardar</button>
+                                            <button (click)="cancelarEdicion(usuario)"
+                                                class="px-3 py-1 text-sm border border-gray-300 rounded-md text-gray-700 bg-white cursor-pointer transition-colors duration-200 hover:bg-gray-100">Cancelar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast-notification" [class.toast-visible]="toastVisible" [class.toast-hidden]="!toastVisible"
+            [class.toast-success]="toastType === 'success'" [class.toast-info]="toastType === 'info'"
+            [class.toast-delete]="toastType === 'delete'">
+            <span>{{ toastMessage }}</span>
+        </div>
+
+    </main>
+</div>
+
+<!-- Delete Modal -->
+<div *ngIf="showDeleteModal"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300"
+    (click)="cerrarModal()">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md m-4 transition-all duration-300"
+        (click)="$event.stopPropagation()">
+        <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-900">¿Eliminar a {{ userNameToDelete }}?</h3>
+            <p class="mt-2 text-sm text-gray-600">
+                ¿Estás seguro que deseas eliminar este usuario? Esta acción no se puede deshacer y el usuario perderá
+                acceso al sistema.
+            </p>
+            <p *ngIf="deleteError" class="mt-2 text-sm text-red-600">{{ deleteError }}</p>
+        </div>
+        <div class="flex justify-between gap-3 bg-gray-50 px-6 py-4 rounded-b-lg">
+            <button (click)="cerrarModal()" type="button"
+                class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                Cancelar
+            </button>
+            <button (click)="confirmarEliminacion()" type="button"
+                class="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent rounded-md shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors">
+                Eliminar
+            </button>
+        </div>
+    </div>
+</div>

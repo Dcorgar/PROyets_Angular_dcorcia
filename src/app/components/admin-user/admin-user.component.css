@@ -1,0 +1,76 @@
+/* Por defecto, los inputs de edición están ocultos */
+.cell-edit {
+    display: none;
+}
+
+/* Por defecto, los botones de VISTA están visibles (como flex) */
+.action-buttons-view {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Por defecto, los botones de EDICIÓN están ocultos */
+.action-buttons-edit {
+    display: none;
+}
+
+/* --- ESTADO DE EDICIÓN ('is-editing' se añade a la fila <tr>) --- */
+
+/* Cuando la fila está 'is-editing', OCULTAMOS la vista */
+tr.is-editing .cell-view,
+tr.is-editing .action-buttons-view {
+    display: none;
+}
+
+/* Cuando la fila está 'is-editing', MOSTRAMOS la edición */
+tr.is-editing .cell-edit {
+    display: block;
+}
+
+tr.is-editing .action-buttons-edit {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* --- ESTILOS DEL POP-UP (TOAST) --- */
+#toast-notification {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 110px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    z-index: 1000;
+    transition: opacity 0.3s ease, transform 0.3s ease, bottom 0.3s ease;
+    pointer-events: none;
+}
+
+/* Estado visible */
+#toast-notification.toast-visible {
+    opacity: 1;
+    bottom: 40px;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+
+/* Estado oculto */
+#toast-notification.toast-hidden {
+    opacity: 0;
+    transform: translateX(-50%);
+}
+
+/* Colores según el tipo */
+#toast-notification.toast-success {
+    background-color: #28a745;
+}
+
+#toast-notification.toast-info {
+    background-color: #118ac2;
+}
+
+#toast-notification.toast-delete {
+    background-color: #ff5252;
+}
